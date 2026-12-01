@@ -185,6 +185,17 @@
           "default": "https://go.arkitekt.live",
           "description": "The coordination server `Arkitekt: Connect to Server` uses."
         },
+        "arkitekt.server.mesh": {
+          "type": "string",
+          "enum": ["auto", "on", "off"],
+          "enumDescriptions": [
+            "Reach the deployment's services over its mesh when it has one.",
+            "Always run a mesh node in the language server.",
+            "Use only addresses reachable without the mesh."
+          ],
+          "default": "auto",
+          "description": "How the language server reaches services that a deployment offers only on its mesh (needs arkitekt-lsp 3.5 or later)."
+        },
         "arkitekt.lsp.path": {
           "type": "string",
           "default": "",
@@ -203,7 +214,7 @@
     "watch:css": "tailwindcss -i src/webview/webview.css -o dist/webview.css --watch"
   },
   "devDependencies": {
-    "@arkitektio/bsx": "^6.0.0",
+    "@arkitektio/bsx": "^7.2.0",
     "@hookform/resolvers": "^5.2.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
