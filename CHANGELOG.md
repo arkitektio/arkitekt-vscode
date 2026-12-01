@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.8.0...v1.9.0) (2026-12-01)
+
+
+### Features
+
+* blok language minor 10, and a setting for reaching a deployment over its mesh ([643f7ba](https://github.com/arkitektio/arkitekt-vscode/commit/643f7bac113953f9888c9b8b4b73519117166aa9))
+
 # [1.8.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.7.0...v1.8.0) (2026-11-26)
 
 
