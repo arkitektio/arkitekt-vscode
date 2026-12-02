@@ -1,13 +1,3 @@
-/** A blok to draw. `live`: a read it declares may reach the server; else everything is its demo. */
-export type ShowBlok = {
-  type: 'show';
-  title: string;
-  source: string;
-  /** Snake_case `BlokCheckScope`, as the check report writes it. Null: no check has seen this blok. */
-  scope: unknown;
-  live: boolean;
-};
-
 /** An action to draw a form for: as the server knows it, or why it cannot be asked for. */
 export type ShowAction = {
   type: 'action';
@@ -35,7 +25,7 @@ export type Called = {type: 'called'; task?: string; error?: string};
 /** The answer to a `Query` with this `id`. */
 export type Answer = {type: 'answer'; id: number; data?: Record<string, unknown>; error?: string};
 
-export type ToPage = ShowBlok | ShowAction | TaskUpdate | Called | Answer;
+export type ToPage = ShowAction | TaskUpdate | Called | Answer;
 
 export type Query = {type: 'query'; id: number; service: string; document: string; variables: Record<string, unknown>};
 

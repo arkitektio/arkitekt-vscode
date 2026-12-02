@@ -1,7 +1,7 @@
-// Bundles the extension, and the page its preview panel shows:
+// Bundles the extension, and the page its action panel shows:
 // - `dist/extension.js`: the extension and @arkitektio/bsx in one CommonJS file. The extension host
 //   loads it, and `vscode` is the host's own.
-// - `dist/webview.js`: the blok renderer for the browser, one file so no chunk has to be found by
+// - `dist/webview.js`: the action form for the browser, one file so no chunk has to be found by
 //   URL inside a webview. Its stylesheet is built by the Tailwind CLI (the `build` script).
 // - `dist/draco/`: three's model decoder, which a scene fetches at run time.
 import {cpSync, readFileSync} from 'node:fs';

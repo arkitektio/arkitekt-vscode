@@ -15,10 +15,11 @@ Bloks in VS Code. It has two layers:
   string that opens with a blok root: `<Html>`, `<Scene>`, `<Space>`, `<AgentLogo>`,
   `<ActionLogo>`) and in `.bsx` files. Completion, hovers and signature help come from the same
   code the Orkestrator's BlokEditor runs. Inside Python they need the server to find the bloks.
-- **A preview of each blok.** The lens above a blok, or `Arkitekt: Preview Blok`, draws it in a
-  panel beside the editor, and it follows your typing. It calls nothing: declared dependencies show
-  as not bound, and unless `arkitekt.server.actions` is on it reaches no server either. It draws
-  the base catalog: a component only another catalog has shows as one it cannot draw.
+- **Each blok, live in the Orkestrator.** The lens above a blok, or `Arkitekt: Open Blok in
+  Orkestrator`, opens it as your running app has it, on the same server: an app blok as its
+  agent's panel, an action's blok as its implementation. Run the app with `arkitekt run dev` and
+  each save registers the blok again under its key, and the open panel redraws. Finding the
+  agent needs a connection (below).
 - **The catalog a blok is written for.** A blok is written for the base catalog, which every
   renderer draws, unless it names another (`app.blok(..., catalog=...)`). The base catalog and the
   Orkestrator's ship with the extension. Any other is published at an address: list it under
@@ -39,14 +40,14 @@ Bloks in VS Code. It has two layers:
 - **Your actions, with `arkitekt.server.actions`.** A lens above each action opens its form beside
   the code, with the same widgets the Orkestrator draws, pickers included. Run starts it on the
   server's agents and shows its events and returns. The app has to be running somewhere
-  (`arkitekt run dev`), or the lens says so. A blok's declared reads and pickers in the preview use
-  the server too, but subscriptions do not run in the editor.
+  (`arkitekt run dev`), or the lens says so. Pickers use the server too, but subscriptions do not
+  run in the editor.
 
 ## Develop
 
 ```bash
 pnpm install
-pnpm build        # generates the injection grammars, then bundles dist/extension.js and the preview page
+pnpm build        # generates the injection grammars, then bundles dist/extension.js and the action page
 pnpm typecheck
 ```
 

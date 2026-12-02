@@ -25,8 +25,7 @@ export const fileCatalog = (): string | null => vscode.workspace.getConfiguratio
  * The extension pulls nothing itself: it asks arkitekt-lsp (`arkitekt/catalog`), which pulls over
  * https only, capped in size and time, keeps what it pulled, and answers the JSON as published.
  * Here it is parsed as a catalog and registered as data: a catalog adds component names, props
- * and docs to completion, hovers and checks. Nothing of it is run, and the preview draws none of
- * its components: it has no implementation of them.
+ * and docs to completion, hovers and checks. Nothing of it is run.
  */
 export class Catalogs implements vscode.Disposable {
   /** Asked for and not had: not asked again until a reload, or the server restarts. */

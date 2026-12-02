@@ -6,7 +6,8 @@ import {addDependency} from './dependency';
 import {chooseApp} from './apps';
 import {RekuestLogin, type Challenge, type RekuestStatus} from './login';
 import {ActionPanel} from './actions';
-import {registerPreview, type AskServer} from './preview';
+import {registerOrkestrator} from './orkestrator';
+import type {AskServer} from './page';
 import type {TaskUpdate} from './webview/protocol';
 import {findServer, serverSettings} from './server';
 
@@ -127,12 +128,11 @@ export const activate = async (context: vscode.ExtensionContext): Promise<void> 
   const loaded = new Catalogs(askServer, output);
   catalogs = loaded;
   registerBsx(context, regionsOf, loaded, running, regionsChanged.event);
-  const preview = registerPreview(context, regionsOf, regionsChanged.event, askServer);
+  registerOrkestrator(context, regionsOf, regionsChanged.event, askServer);
   actionPanel = new ActionPanel(context.extensionUri, askServer);
 
   context.subscriptions.push(
     regionsChanged,
-    regionsChanged.event(() => preview.refresh()),
     loaded,
     vscode.workspace.onDidChangeConfiguration(event => {
       // The server is told by its own synchronization; here the new ones are loaded for completion.

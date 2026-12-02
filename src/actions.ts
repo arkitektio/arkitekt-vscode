@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import {answerQuery, pageHtml, type AskServer} from './preview';
+import {answerQuery, pageHtml, type AskServer} from './page';
 import type {Call, Cancel, FromPage, ShowAction, TaskUpdate} from './webview/protocol';
 
 /**
