@@ -1,3 +1,11 @@
+# [1.12.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.11.0...v1.12.0) (2026-12-02)
+
+
+### Features
+
+* arkitekt.check.gate, so arkitekt-lsp imports only an app that just declares ([6c49f98](https://github.com/arkitektio/arkitekt-vscode/commit/6c49f9860afbdd44d4839898072990b614e8fcca))
+* run the app in dev mode from the editor ([34eb412](https://github.com/arkitektio/arkitekt-vscode/commit/34eb4125077c519c929f001202546817b82410ed))
+
 # [1.11.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.10.0...v1.11.0) (2026-12-02)
 
 
