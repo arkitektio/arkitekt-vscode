@@ -195,6 +195,8 @@ export const activate = async (context: vscode.ExtensionContext): Promise<void> 
     ),
     vscode.commands.registerCommand('arkitekt.login', () => login.logIn()),
     vscode.commands.registerCommand('arkitekt.logout', () => login.logOut()),
+    vscode.commands.registerCommand('arkitekt.reauth', () => login.reauth()),
+    vscode.commands.registerCommand('arkitekt.forgetSessions', () => login.forgetSessions()),
     vscode.commands.registerCommand('arkitekt.showOutput', () => output.show()),
     vscode.workspace.onDidCloseTextDocument(document => regionCache.delete(document.uri.toString())),
   );

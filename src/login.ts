@@ -149,6 +149,31 @@ export class RekuestLogin {
     void vscode.window.showInformationMessage(`Arkitekt: logged out of ${hostOf(url)}.`);
   }
 
+  /** Connects with a fresh session: what is saved (stale, from another organization) is replaced, not tried. */
+  async reauth(): Promise<void> {
+    if (!this.server.running()) {
+      void vscode.window.showInformationMessage("arkitekt-lsp is not running: connecting needs a trusted workspace and arkitekt-lsp in the app's environment.");
+      return;
+    }
+    this.asked = true;
+    await write('server.connect', true, this.folder());
+    await this.server.notify('arkitekt/rekuest/reauth', {});
+  }
+
+  /** Disconnects and deletes every session the language server saved, any version and server. */
+  async forgetSessions(): Promise<void> {
+    this.asked = false;
+    let deleted = 0;
+    try {
+      deleted = ((await this.server.request('arkitekt/rekuest/forget', {})) as {deleted?: number}).deleted ?? 0;
+    } catch {
+      void vscode.window.showWarningMessage('Arkitekt: this arkitekt-lsp cannot clear its sessions; update it to 3.6 or later.');
+      return;
+    }
+    await write('server.connect', false, this.folder());
+    void vscode.window.showInformationMessage(`Arkitekt: cleared ${deleted} saved session${deleted === 1 ? '' : 's'}.`);
+  }
+
   private async otherServer(): Promise<void> {
     const url = await vscode.window.showInputBox({
       title: 'Log in to which coordination server?',
@@ -170,6 +195,8 @@ export class RekuestLogin {
         {label: '$(refresh) Ask Again', description: 'who satisfies each dependency', run: () => this.server.notify('arkitekt/rekuest/refresh', {})},
         {label: '$(sign-out) Log Out', description: host, run: () => this.logOut()},
         {label: '$(server) Log In to Another Server…', run: () => this.otherServer()},
+        {label: '$(key) Log In Again', description: 'a fresh session', run: () => this.reauth()},
+        {label: '$(trash) Clear Saved Sessions', run: () => this.forgetSessions()},
       );
     } else if (state === 'connecting' || state === 'login') {
       const challenge = this.challenge;
@@ -183,7 +210,9 @@ export class RekuestLogin {
     } else {
       choices.push(
         {label: `$(sign-in) Log In to ${host}`, description: 'read-only', run: () => this.logIn()},
+        {label: '$(key) Log In with a Fresh Session', description: 'ignore what is saved', run: () => this.reauth()},
         {label: '$(server) Log In to Another Server…', run: () => this.otherServer()},
+        {label: '$(trash) Clear Saved Sessions', run: () => this.forgetSessions()},
       );
     }
     const chosen = await vscode.window.showQuickPick(choices, {title: `Arkitekt: ${this.status.message ?? host}`});

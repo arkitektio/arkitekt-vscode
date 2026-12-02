@@ -119,6 +119,16 @@
         "category": "Arkitekt"
       },
       {
+        "command": "arkitekt.reauth",
+        "title": "Reconnect with a New Session",
+        "category": "Arkitekt"
+      },
+      {
+        "command": "arkitekt.forgetSessions",
+        "title": "Clear Saved Sessions",
+        "category": "Arkitekt"
+      },
+      {
         "command": "arkitekt.rekuest.menu",
         "title": "Server…",
         "category": "Arkitekt"
