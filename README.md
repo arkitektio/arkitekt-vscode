@@ -18,8 +18,8 @@ Bloks in VS Code. It has two layers:
 - **Each blok, live in the Orkestrator.** The lens above a blok, or `Arkitekt: Open Blok in
   Orkestrator`, opens it as your running app has it, on the same server: an app blok as its
   agent's panel, an action's blok as its implementation. Run the app with `arkitekt run dev` and
-  each save registers the blok again under its key, and the open panel redraws. Finding the
-  agent needs a connection (below).
+  each save registers the blok again under its key, and an open panel redraws (an action's page
+  does not yet). Finding the agent needs a connection (below).
 - **The catalog a blok is written for.** A blok is written for the base catalog, which every
   renderer draws, unless it names another (`app.blok(..., catalog=...)`). The base catalog and the
   Orkestrator's ship with the extension. Any other is published at an address: list it under
