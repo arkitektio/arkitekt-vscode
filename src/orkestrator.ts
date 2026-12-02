@@ -29,12 +29,12 @@ const say = async (live: Live) => {
 /**
  * Opens a blok as the server holds it, on the app's running agent, in the Orkestrator: the same
  * renderer, bound and live. Saving reloads an app run with `arkitekt run dev`, which registers the
- * blok again under its key, and the Orkestrator redraws it. An action's blok opens its implementation.
+ * blok again under its key, and the Orkestrator redraws it. An action, or its blok, opens its implementation.
  */
-export const openInOrkestrator = async (ask: AskServer, uri: vscode.Uri, line: number): Promise<void> => {
+export const openInOrkestrator = async (ask: AskServer, uri: vscode.Uri, line: number, action?: string): Promise<void> => {
   let live: Live;
   try {
-    live = await ask<Live>('arkitekt/live', {textDocument: {uri: uri.toString()}, line});
+    live = await ask<Live>('arkitekt/live', {textDocument: {uri: uri.toString()}, line, ...(action ? {interface: action} : {})});
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     void vscode.window.showWarningMessage(
@@ -83,15 +83,16 @@ export const registerOrkestrator = (
       provideCodeLenses: async document =>
         isBsx(document) ? [lensOf(document, 0)] : (await regions(document)).map(region => lensOf(document, region.start.line)),
     }),
-    vscode.commands.registerCommand('arkitekt.openInOrkestrator', async (uri?: vscode.Uri, line?: number) => {
-      // From the palette: the blok the cursor is in or nearest to.
+    // From a lens: the blok, or (from arkitekt-lsp, with a uri string) an action by interface. From the
+    // palette: the blok the cursor is in or nearest to.
+    vscode.commands.registerCommand('arkitekt.openInOrkestrator', async (uri?: vscode.Uri | string, line?: number, action?: string | null) => {
       const editor = vscode.window.activeTextEditor;
-      const target = uri ?? editor?.document.uri;
+      const target = typeof uri === 'string' ? vscode.Uri.parse(uri) : (uri ?? editor?.document.uri);
       if (!target) {
         void vscode.window.showInformationMessage('Open a .bsx file, or a Python file with a blok, to open it in the Orkestrator.');
         return;
       }
-      await openInOrkestrator(ask, target, line ?? editor?.selection.active.line ?? 0);
+      await openInOrkestrator(ask, target, line ?? editor?.selection.active.line ?? 0, action ?? undefined);
     }),
   );
 };

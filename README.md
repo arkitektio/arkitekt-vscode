@@ -17,7 +17,8 @@ Bloks in VS Code. It has two layers:
   code the Orkestrator's BlokEditor runs. Inside Python they need the server to find the bloks.
 - **Each blok, live in the Orkestrator.** The lens above a blok, or `Arkitekt: Open Blok in
   Orkestrator`, opens it as your running app has it, on the same server: an app blok as its
-  agent's panel, an action's blok as its implementation. Run the app with `arkitekt run dev` and
+  agent's panel, an action (or its blok) as its implementation. A blok read from a `.bsx` file
+  has the lens on its `app.blok(...)` line too. Run the app with `arkitekt run dev` and
   each save registers the blok again under its key, and an open panel redraws (an action's page
   does not yet). Finding the agent needs a connection (below).
 - **The catalog a blok is written for.** A blok is written for the base catalog, which every
