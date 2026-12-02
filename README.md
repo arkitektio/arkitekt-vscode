@@ -15,6 +15,9 @@ Bloks in VS Code. It has two layers:
   string that opens with a blok root: `<Html>`, `<Scene>`, `<Space>`, `<AgentLogo>`,
   `<ActionLogo>`) and in `.bsx` files. Completion, hovers and signature help come from the same
   code the Orkestrator's BlokEditor runs. Inside Python they need the server to find the bloks.
+- **Run the app in dev mode.** The lens above an `App(...)`, the app menu in the status bar, or
+  `Arkitekt: Run App in Dev Mode` starts `arkitekt run dev` in a terminal, with the CLI from the
+  app's environment and the server at `arkitekt.server.url`. It reloads on save.
 - **Each blok, live in the Orkestrator.** The lens above a blok, or `Arkitekt: Open Blok in
   Orkestrator`, opens it as your running app has it, on the same server: an app blok as its
   agent's panel, an action (or its blok) as its implementation. A blok read from a `.bsx` file

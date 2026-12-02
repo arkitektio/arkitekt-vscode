@@ -4,7 +4,7 @@ type Server = {request: <T>(method: string, params: object) => Promise<T>};
 type App = {target: string; file: string; line: number; project: string};
 
 /** Check again, or choose the app: helper files follow the choice, and its file opens to be checked. */
-export const chooseApp = async (server: Server, check: () => Thenable<unknown>): Promise<void> => {
+export const chooseApp = async (server: Server, check: () => Thenable<unknown>, run: () => Promise<void>): Promise<void> => {
   let answer: {apps: App[]; target: string | null};
   try {
     answer = await server.request('arkitekt/apps', {});
@@ -18,6 +18,7 @@ export const chooseApp = async (server: Server, check: () => Thenable<unknown>):
   type Item = vscode.QuickPickItem & {run?: () => Thenable<unknown>; app?: App; clears?: boolean};
   const items: Item[] = [
     {label: '$(sync) Check Again', run: check},
+    {label: '$(play) Run in Dev Mode', description: 'arkitekt run dev: reloads on save', run},
     {label: 'Apps', kind: vscode.QuickPickItemKind.Separator},
     ...answer.apps.map(app => ({
       app,

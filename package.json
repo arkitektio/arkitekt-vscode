@@ -74,6 +74,11 @@
         "category": "Arkitekt"
       },
       {
+        "command": "arkitekt.runDev",
+        "title": "Run App in Dev Mode",
+        "category": "Arkitekt"
+      },
+      {
         "command": "arkitekt.openInOrkestrator",
         "title": "Open Blok in Orkestrator",
         "category": "Arkitekt"

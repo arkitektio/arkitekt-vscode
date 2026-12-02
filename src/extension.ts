@@ -7,6 +7,7 @@ import {chooseApp} from './apps';
 import {RekuestLogin, type Challenge, type RekuestStatus} from './login';
 import {ActionPanel} from './actions';
 import {registerOrkestrator} from './orkestrator';
+import {registerRun, pickApp, runDev} from './run';
 import type {AskServer} from './page';
 import type {TaskUpdate} from './webview/protocol';
 import {findServer, serverSettings} from './server';
@@ -129,6 +130,8 @@ export const activate = async (context: vscode.ExtensionContext): Promise<void> 
   catalogs = loaded;
   registerBsx(context, regionsOf, loaded, running, regionsChanged.event);
   registerOrkestrator(context, regionsOf, regionsChanged.event, askServer);
+  const lspServer = {request: async <T>(method: string, params: object) => client?.sendRequest<T>(method, params) as Promise<T>};
+  registerRun(context, lspServer, regionsChanged.event);
   actionPanel = new ActionPanel(context.extensionUri, askServer);
 
   context.subscriptions.push(
@@ -171,10 +174,10 @@ export const activate = async (context: vscode.ExtensionContext): Promise<void> 
     }),
     vscode.commands.registerCommand('arkitekt.chooseApp', async () => {
       if (client?.state !== State.Running) return vscode.commands.executeCommand('arkitekt.check');
-      return chooseApp(
-        {request: async <T>(method: string, params: object) => client?.sendRequest<T>(method, params) as Promise<T>},
-        () => vscode.commands.executeCommand('arkitekt.check'),
-      );
+      return chooseApp(lspServer, () => vscode.commands.executeCommand('arkitekt.check'), async () => {
+        const app = await pickApp(lspServer);
+        if (app) await runDev(app);
+      });
     }),
     vscode.commands.registerCommand('arkitekt.restart', async () => {
       if (client) {
