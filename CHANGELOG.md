@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.9.0...v1.10.0) (2026-12-02)
+
+
+### Features
+
+* reconnect with a new session, and clear saved sessions ([ae2794b](https://github.com/arkitektio/arkitekt-vscode/commit/ae2794ba840858822dab8fe6f1d0252440a8358f))
+
 # [1.9.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.8.0...v1.9.0) (2026-12-01)
 
 
