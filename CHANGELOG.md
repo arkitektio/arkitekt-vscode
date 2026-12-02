@@ -1,3 +1,11 @@
+# [1.11.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.10.0...v1.11.0) (2026-12-02)
+
+
+### Features
+
+* open a blok live in the Orkestrator instead of previewing it ([8e715b6](https://github.com/arkitektio/arkitekt-vscode/commit/8e715b6c746743285d2fd127c3b4cc27a5f19981))
+* open an action's implementation in the Orkestrator from arkitekt-lsp's lens ([78fe3ca](https://github.com/arkitektio/arkitekt-vscode/commit/78fe3cacaa847429ce2ef11de59fd08186922502))
+
 # [1.10.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.9.0...v1.10.0) (2026-12-02)
 
 

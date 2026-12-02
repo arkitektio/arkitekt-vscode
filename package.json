@@ -2,7 +2,7 @@
   "name": "arkitekt",
   "displayName": "Arkitekt",
   "description": "Arkitekt in VS Code: your app's own `arkitekt check` underlined in the BSX of every blok (through arkitekt-lsp), plus highlighting, completion and hovers for BSX, and each blok opened live in the Orkestrator.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "publisher": "arkitekt-dev",
   "icon": "images/icon.png",
   "license": "MIT",
