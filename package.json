@@ -79,6 +79,11 @@
         "category": "Arkitekt"
       },
       {
+        "command": "arkitekt.stopDev",
+        "title": "Stop Dev Run",
+        "category": "Arkitekt"
+      },
+      {
         "command": "arkitekt.openInOrkestrator",
         "title": "Open Blok in Orkestrator",
         "category": "Arkitekt"

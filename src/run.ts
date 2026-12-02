@@ -11,6 +11,40 @@ const EXECUTABLE = process.platform === 'win32' ? 'arkitekt.exe' : 'arkitekt';
 /** One terminal per app: running it again shows the run that is going. */
 const terminals = new Map<string, vscode.Terminal>();
 
+/** A run started, stopped or ended: the lenses say Run or Stop. */
+const runsChanged = new vscode.EventEmitter<void>();
+
+const isRunning = (target: string): boolean => terminals.get(target)?.exitStatus === undefined && terminals.has(target);
+
+/** VS Code says nothing when a terminal's process exits on its own: look while any run is open. */
+let watching: ReturnType<typeof setInterval> | undefined;
+const watchExits = () => {
+  if (watching) return;
+  let before = new Set([...terminals.keys()].filter(isRunning));
+  watching = setInterval(() => {
+    const now = new Set([...terminals.keys()].filter(isRunning));
+    if (now.size !== before.size || [...now].some(target => !before.has(target))) runsChanged.fire();
+    before = now;
+    if (terminals.size === 0) {
+      clearInterval(watching);
+      watching = undefined;
+    }
+  }, 1000);
+};
+
+/** Stops the app's dev run as Ctrl+C would, which lets it leave the server; closes its terminal if it lingers. */
+export const stopDev = async (target: string): Promise<void> => {
+  const terminal = terminals.get(target);
+  if (!terminal) return;
+  if (terminal.exitStatus === undefined) {
+    terminal.sendText('\x03', false);
+    for (let waited = 0; waited < 8000 && terminal.exitStatus === undefined; waited += 250) {
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+  }
+  terminal.dispose();
+};
+
 /**
  * Runs the app with `arkitekt run dev` in a terminal: it reloads on save, so the bloks the
  * Orkestrator shows follow the code. The CLI is the one beside arkitekt-lsp, in the app's
@@ -41,6 +75,8 @@ export const runDev = async (app: App): Promise<void> => {
   });
   terminals.set(app.target, terminal);
   terminal.show();
+  runsChanged.fire();
+  watchExits();
 };
 
 type Apps = {apps: App[]; target: string | null};
@@ -77,32 +113,55 @@ export const pickApp = async (server: Server): Promise<App | undefined> => {
   return picked?.app;
 };
 
-/** A lens above each App a Python file declares, and `Arkitekt: Run App in Dev Mode`. */
+const lensesOf = (app: App): vscode.CodeLens[] => {
+  const at = new vscode.Range(app.line, 0, app.line, 0);
+  if (!isRunning(app.target)) {
+    return [
+      new vscode.CodeLens(at, {
+        title: '$(play) Run in Dev Mode',
+        tooltip: `arkitekt run dev ${app.target}: reloads on save`,
+        command: 'arkitekt.runDev',
+        arguments: [app],
+      }),
+    ];
+  }
+  return [
+    new vscode.CodeLens(at, {title: '$(debug-stop) Stop Dev Run', tooltip: 'Stop it as Ctrl+C would', command: 'arkitekt.stopDev', arguments: [app]}),
+    new vscode.CodeLens(at, {title: '$(terminal) Show', tooltip: 'Show its terminal', command: 'arkitekt.runDev', arguments: [app]}),
+  ];
+};
+
+/** A lens above each App a Python file declares, and `Arkitekt: Run App in Dev Mode` / `Stop Dev Run`. */
 export const registerRun = (context: vscode.ExtensionContext, server: Server, changed: vscode.Event<void>): void => {
   context.subscriptions.push(
+    runsChanged,
     changed(() => {
       known = undefined;
+      runsChanged.fire();
     }),
     vscode.window.onDidCloseTerminal(terminal => {
       for (const [target, open] of terminals) if (open === terminal) terminals.delete(target);
+      runsChanged.fire();
     }),
     vscode.languages.registerCodeLensProvider({language: 'python', scheme: 'file'}, {
-      onDidChangeCodeLenses: changed,
+      onDidChangeCodeLenses: runsChanged.event,
       provideCodeLenses: async document => {
         const {apps} = await appsOf(server);
-        return apps
-          .filter(app => app.file === document.uri.fsPath)
-          .map(
-            app =>
-              new vscode.CodeLens(new vscode.Range(app.line, 0, app.line, 0), {
-                title: '$(play) Run in Dev Mode',
-                tooltip: `arkitekt run dev ${app.target}: reloads on save`,
-                command: 'arkitekt.runDev',
-                arguments: [app],
-              }),
-          );
+        return apps.filter(app => app.file === document.uri.fsPath).flatMap(lensesOf);
       },
     }),
+    vscode.commands.registerCommand('arkitekt.stopDev', async (app?: App) => {
+      const running = [...terminals.keys()].filter(isRunning);
+      const target =
+        app?.target ??
+        (running.length <= 1 ? running[0] : (await vscode.window.showQuickPick(running, {title: 'Stop which dev run?'})));
+      if (!target) {
+        void vscode.window.showInformationMessage('No app is running in dev mode.');
+        return;
+      }
+      await stopDev(target);
+    }),
+    {dispose: () => watching && clearInterval(watching)},
     vscode.commands.registerCommand('arkitekt.runDev', async (app?: App) => {
       const target = app ?? (await pickApp(server));
       if (!target) {
