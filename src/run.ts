@@ -6,7 +6,7 @@ import {findServer} from './server';
 type Server = {request: <T>(method: string, params: object) => Promise<T>};
 type App = {target: string; file: string; line: number; project: string};
 
-const EXECUTABLE = process.platform === 'win32' ? 'arkitekt.exe' : 'arkitekt';
+const PYTHON = process.platform === 'win32' ? 'python.exe' : 'python';
 
 /** One terminal per app: running it again shows the run that is going. */
 const terminals = new Map<string, vscode.Terminal>();
@@ -47,9 +47,10 @@ export const stopDev = async (target: string): Promise<void> => {
 
 /**
  * Runs the app with `arkitekt run dev` in a terminal: it reloads on save, so the bloks the
- * Orkestrator shows follow the code. The CLI is the one beside arkitekt-lsp, in the app's
- * environment, with that environment first on PATH (tools the app calls live there too), and it
- * connects to `arkitekt.server.url` when one is set, the server the editor's links point to.
+ * Orkestrator shows follow the code. It runs as the check does (`python -m arkitekt.cli.main`
+ * from the project, with the Python beside arkitekt-lsp), so both use the same arkitekt, with
+ * that environment first on PATH (tools the app calls live there too). It connects to
+ * `arkitekt.server.url` when one is set, the server the editor's links point to.
  */
 export const runDev = async (app: App): Promise<void> => {
   const running = terminals.get(app.target);
@@ -59,18 +60,18 @@ export const runDev = async (app: App): Promise<void> => {
   }
   const folder = vscode.workspace.getWorkspaceFolder(vscode.Uri.file(app.file)) ?? vscode.workspace.workspaceFolders?.[0];
   const server = await findServer(folder);
-  const cli = server ? join(dirname(server), EXECUTABLE) : undefined;
-  if (!cli || !existsSync(cli)) {
-    void vscode.window.showWarningMessage("No arkitekt CLI beside arkitekt-lsp: install arkitekt in the app's environment.");
+  const python = server ? join(dirname(server), PYTHON) : undefined;
+  if (!python || !existsSync(python)) {
+    void vscode.window.showWarningMessage("No Python beside arkitekt-lsp: install arkitekt-lsp in the app's environment.");
     return;
   }
   const url = vscode.workspace.getConfiguration('arkitekt', folder).get<string>('server.url', '').trim();
   const terminal = vscode.window.createTerminal({
     name: `Arkitekt: ${app.target}`,
     cwd: app.project,
-    shellPath: cli,
-    shellArgs: ['run', 'dev', ...(url ? ['--url', url] : []), app.target],
-    env: {PATH: `${dirname(cli)}${delimiter}${process.env.PATH ?? ''}`},
+    shellPath: python,
+    shellArgs: ['-m', 'arkitekt.cli.main', 'run', 'dev', ...(url ? ['--url', url] : []), app.target],
+    env: {PATH: `${dirname(python)}${delimiter}${process.env.PATH ?? ''}`},
     iconPath: new vscode.ThemeIcon('play'),
   });
   terminals.set(app.target, terminal);
