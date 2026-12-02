@@ -163,6 +163,11 @@
           "default": true,
           "description": "Warn at a blok written as an f-string: Python fills it in once, when the app starts, and it is static after that. `<foreach>` and `<if>` follow the app as it runs."
         },
+        "arkitekt.check.gate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check an app only when importing it would just declare: top-level code that does work (in the app or a module of the project it imports) is shown instead, with a quick fix to check anyway."
+        },
         "arkitekt.target": {
           "type": "string",
           "default": "",

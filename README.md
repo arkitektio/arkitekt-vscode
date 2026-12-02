@@ -10,7 +10,9 @@ Bloks in VS Code. It has two layers:
   or on PATH, or at `arkitekt.lsp.path`. It starts only in a trusted workspace, because it
   imports your app. With several apps in a folder, each file that declares one is checked as
   itself; click the app in the status bar, or run `Arkitekt: Choose App…`, to pick the one the
-  other files belong to.
+  other files belong to. Importing an app runs its top level, so the check imports only an app
+  whose top level just declares; work done there (in the app or a project module it imports) is
+  underlined instead, with a quick fix to check anyway (`arkitekt.check.gate`).
 - **The language, from the Orkestrator's core.** BSX is highlighted inside Python strings (any
   string that opens with a blok root: `<Html>`, `<Scene>`, `<Space>`, `<AgentLogo>`,
   `<ActionLogo>`) and in `.bsx` files. Completion, hovers and signature help come from the same

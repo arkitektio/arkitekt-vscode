@@ -48,6 +48,7 @@ export const serverSettings = (folder: vscode.WorkspaceFolder | undefined): Reco
       onSave: config.get<boolean>('check.onSave', true),
       timeout: config.get<number>('check.timeout', 120),
       warnOnFStrings: config.get<boolean>('check.warnOnFStrings', true),
+      gate: config.get<boolean>('check.gate', true),
     },
     target: config.get<string>('target', '') || null,
     catalogs: configuredCatalogs(folder),
