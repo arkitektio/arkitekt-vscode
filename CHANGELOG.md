@@ -1,3 +1,15 @@
+# [1.13.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.12.0...v1.13.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* the dev run uses the same arkitekt as the check ([6f39730](https://github.com/arkitektio/arkitekt-vscode/commit/6f39730b6c7b3067dffc7bfb5b43cdd1433fdbba))
+
+
+### Features
+
+* stop the app's dev run from the lens above its App ([837f743](https://github.com/arkitektio/arkitekt-vscode/commit/837f743b8464fcd615a1a2e09e0c25c59a0a5d8f))
+
 # [1.12.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.11.0...v1.12.0) (2026-12-02)
 
 
