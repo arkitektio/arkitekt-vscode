@@ -7,7 +7,7 @@ import {DependencyDefinitionsProvider} from '@arkitektio/bsx/ports/engine/Depend
 import {useAssignForm} from '@arkitektio/bsx/ports/engine/useAssignForm';
 import type {ListDependencyFragment} from '@arkitektio/bsx/ports/rekuest';
 import {WidgetRegistryProvider} from '@arkitektio/bsx/ports/engine/WidgetsProvider';
-import type {ArgPort, PortGroup, ReturnPort} from '@arkitektio/bsx/ports/engine/types';
+import type {ArgPort, ReturnPort} from '@arkitektio/bsx/ports/engine/types';
 import {ArgsContainer} from '@arkitektio/bsx/ports/widgets/ArgsContainer';
 import {ReturnsContainer} from '@arkitektio/bsx/ports/widgets/returns/ReturnsContainer';
 import {Button} from '@arkitektio/bsx/vendor/core/ui/button';
@@ -28,7 +28,6 @@ type Action = {
   description?: string | null;
   args: ArgPort[];
   returns: ReturnPort[];
-  portGroups?: PortGroup[] | null;
   implementations?: Implementation[] | null;
 };
 
@@ -83,7 +82,7 @@ const ActionForm = ({action, hash, task}: {action: Action; hash: string; task: T
     <Form {...form}>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <DependencyDefinitionsProvider dependencies={dependencies}>
-          <ArgsContainer registry={registry} ports={action.args} groups={action.portGroups ?? []} path={['args']} options={{layout: 'stack'}} />
+          <ArgsContainer registry={registry} ports={action.args} path={['args']} options={{layout: 'stack'}} />
           {connected.length > 1 || (needsAnAgent && connected.length > 0) ? (
             <label className="flex flex-col gap-1 text-sm">
               Run on
