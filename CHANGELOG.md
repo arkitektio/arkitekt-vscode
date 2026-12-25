@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.13.0...v1.14.0) (2026-12-25)
+
+
+### Features
+
+* the action form no longer groups ports ([5e6ae35](https://github.com/arkitektio/arkitekt-vscode/commit/5e6ae35bee839ec8582754e0e98b8bcebd699fcf))
+
 # [1.13.0](https://github.com/arkitektio/arkitekt-vscode/compare/v1.12.0...v1.13.0) (2026-12-03)
 
 
